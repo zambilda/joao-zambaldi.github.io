@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<title> WhatsApp v3 </title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1> WhatsApp v3 </h1>
+
+<p> Por <span class="autor">João Zambaldi</span>. <br> Londrina, PR. <time datetime="2026-12-22">22 de dezembro de 2026</time>. </p>
+
+<p> Se alienígenas chegassem ao Brasil, eles certamente confundiriam o símbolo do WhatsApp com algum amuleto religioso. Esse símbolo ridículo, que tem a mesma proposta do <a href="https://en.wikipedia.org/wiki/Interrobang">interrogabang</a> e a cor escolhida pelo marqueteiro menos excêntrico de Las Vegas, é quase onipresente. Está impresso nos cartazes e nos panfletos, pintado nas fachadas dos pequenos negócios e instalado em <a href="https://agenciamurupi.com/blog/estatisticas-whatsapp-vendas-brasil/">quase todos os <i>smartphones</i></a>. </p>
+
+<p> Pra piorar, eles nos transformaram no mecanismo de persistência desse pedaço de <i>spyware</i>. </p>
+
+<h2> Efeitos de rede, falta de interoperabilidade e outras práticas anticompetitivas </h2>
+
+<p> Efeitos de rede são frequentemente usados pelos “apologistas de Big Tech” como uma explicação completa da dominância dessas empresas, mas estão bem longe disso. A <a href="https://pt.wikipedia.org/wiki/Efeito_de_rede">definição da Wikipédia</a> é a seguinte: </p>
+
+<blockquote>
+	<p> Em economia e negócios, um efeito de rede (também designado externalidade de rede ou procura de economias de escala) é o efeito que um utilizador de um bem ou serviço tem sobre o valor do produto para outros utilizadores. Quando o efeito de rede estiver presente, o valor de um produto ou serviço depende do número de utilizações de outras pessoas. </p>
+</blockquote>
+
+<p> A diferença entre o setor de plataformas digitais e os diversos outros setores que também apresentam efeitos de rede é a incompatibilidade artificial (i.e., <i>vendor lock-in</i>). No estado atual da tecnologia, implementar um meio de interoperabilidade por meio de protocolos abertos não é nenhuma impossibilidade técnica para uma empresa com o orçamento do WhatsApp. Isso já acontece com os torpedos, com os e-mails e inclusive com o <a href="https://about.fb.com/news/2025/11/messaging-interoperability-whatsapp-enables-third-party-chats-for-users-in-europe/">próprio WhatsApp na União Europeia</a>, por causa do <a href="https://digital-markets-act.ec.europa.eu/designated-gatekeepers-must-now-comply-all-obligations-under-digital-markets-act-2024-03-07_en"><i>Digital Markets Act</i></a> de 2022. A mudança não é implementada globalmente justamente para manter artificialmente o custo de saída alto. </p>
+
+<p> No Brasil, já existe precedente legal para criar regulação nesse sentido. No setor de telefonia, o que eu estou chamando aqui de interoperabilidade é chamado de interconexão e é dever das operadoras. Pela <a href="https://www.planalto.gov.br/ccivil_03/leis/l9472.htm">Lei nº 9.472, de 16 de julho de 1997</a>, temos: </p>
+
+<blockquote>
+	<p>Art. 146. As redes serão organizadas como vias integradas de livre circulação, nos termos seguintes:</p>
+	<ol type="I">
+		<li><p> é obrigatória a interconexão entre as redes, na forma da regulamentação; </p></li>
+		<li><p> deverá ser assegurada a operação integrada das redes, em âmbito nacional e internacional; </p></li>
+		<li><p> o direito de propriedade sobre as redes é condicionado pelo dever de cumprimento de sua função social. </p></li>
+	</ol>
+</blockquote>
+
+<p> A única coisa que falta é vontade política. </p>
+
+<p> O WhatsApp, particularmente, já fez algumas jogadas anticoncorrenciais moderadamente engraçadas… eu incluí duas aqui pelo divertimento (moderado) do leitor. </p>
+
+<p> A primeira que eu vou comentar é sobre os <i>hyperlinks</i> no WhatsApp. Um <i>hyperlink</i> é algo como <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">isto</a>, eles são clicáveis e copiáveis, uma conveniência que várias aplicações, incluindo o WhatsApp, oferecem. Em 2015, no ano seguinte à sua aquisição pelo Facebook, a versão para Android do WhatsApp <a href="https://www.androidpolice.com/2016/09/09/whatsapp-is-blocking-telegram-links-in-the-android-app/">parou de reconhecer como <i>hyperlink</i></a> qualquer link para o Telegram, um mensageiro concorrente. </p>
+
+<p> <a href="https://www.reddit.com/r/Telegram/comments/3utvyq/whatsapp_playing_low_really_low_cant_clickcopy/cxivbx9">Usuários do Reddit</a> e desenvolvedores, como <a href="https://techcrunch.com/2015/12/01/whatsapp-is-blocking-links-to-rival-app-telegram-on-android/">Jernej Virag</a>, fizeram um exercício de engenharia reversa, decompilando  o programa, verificaram que a <i>string</i> “telegram” realmente fazia parte dos binários do WhatsApp para Android. O portal Android Police  publicou a seguinte reconstrução do código: </p>
+
+<pre><code>// chaves desnecessárias removidas e este comentário adicionado...
+BAD_HOSTS = new Pattern[]{Pattern.compile("(\\W|\\b)telegram(\\.\\w+){1,2}\\z", 2)};
+
+public static boolean isBadHost(String urlStr) {
+	if (urlStr == null)
+		return true;
+	try {
+		String host = new URL(makeUrl(urlStr)).getHost().toLowerCase();
+		for (Pattern badHost : BAD_HOSTS)
+			if (badHost.matcher(host).find())
+				return true;
+		return false;
+	} catch (MalformedURLException e) {
+		return true;
+	}
+}</code></pre>
+
+<p> O segundo caso que eu achei é sobre os <i>chatbots</i> no WhatsApp. Já faz tempo que a Meta está usando o WhatsApp pra empurrar a Meta AI. Porém, quando outras empresas tentaram também oferecer seus <i>chatbots</i> pelo WhatsApp, elas foram barradas pela Meta. Por mais essa patuscada, a Meta virou alvo de processos tanto na <a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1276">Comissão Europeia</a> quanto na <a href="https://convergenciadigital.com.br/governo/cade-sustenta-investigacao-contra-meta-por-abuso-de-posicao-dominante-contra-chatbots-de-ia-no-whatsapp/">Superintendência-Geral do CADE</a>. </p>
+
+<h2> <i>Enshittification</i> </h2>
+
+<p> Falavam muito que o WhatsApp dava prejuízo, e tinha essa história toda… Em primeiro lugar, isso não importa muito: empresas que são negociadas na bolsa podem operar tendo prejuízo, desde que consigam sinalizar crescimento para o mercado. Em segundo lugar, esse não é mais o caso há muito tempo. O principal mecanismo de monetização do WhatsApp é a API do WhatsApp for Business, que na prática é <i>software</i> feito para permitir que empresas disparem spam publicitário (ou qualquer outra coisa) de forma programática em troca de dinheiro. As outras fontes de receita que eu encontrei foram o <a href="https://fastcompanybrasil.com/tech/whatsapp-plus-chega-brasil-como-funciona/">WhatsApp Plus</a>, os <a href="https://teletime.com.br/16/06/2025/whatsapp-abre-para-publicidade-e-assinatura-de-canais/">anúncios nos Status e os canais promovidos</a>. </p>
+
+<p> Além de tudo isso, o WhatsApp passou a fazer parte da grande máquina de vigilância universal e contínua do Facebook. </p>
+
+<p> O motivo dessa vigilância é que o modelo de negócios comum ao Facebook e ao Instagram é transformar nossos dispositivos em mostradores de anúncios ultrassegmentados. Como ninguém instalaria um mostrador de anúncios voluntariamente, bem… ninguém exceto aquelas pessoas que assistiam à Polishop TV, eles colocam algumas migalhas de utilidade entre os anúncios. </p>
+
+<blockquote>
+	<p lang="en"> It’s Stalin’s dream. Cell phones are tools of Big Brother. I’m not going to carry a tracking device that records where I go all the time, and I’m not going to carry a surveillance device that can be turned on to eavesdrop. </p>
+	<p> — Richard Stallman, <a href="https://www.networkworld.com/article/721767/software-cell-phones-are-stalin-s-dream-says-free-software-movement-founder.html">em entrevista à Network World</a>, 2011. </p>
+</blockquote>
+
+<p> Quando o WhatsApp foi comprado pelo Facebook, em 2014, já existiam preocupações de que o WhatsApp fosse ser usado para coletar dados para o Facebook. A empresa, na época, minimizou as alegações dizendo que isso era tecnicamente impossível. Não era impossível. Em 2016, as políticas de privacidade do WhatsApp foram alteradas informando que esse tipo de compartilhamento de dados iria ocorrer. Pela informação enganosa de 2014, eles foram <a href="https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_17_1369/IP_17_1369_EN.pdf">multados pela Comissão Europeia em 110 milhões de euros</a> em 2017, pra você ver como a tradição é antiga. </p>
+
+<p> A prática continua até hoje, possivelmente com mais força devido às <i>Meta Accounts</i>. Segundo a <a href="https://www.whatsapp.com/legal/privacy-policy?lang=en">política de privacidade de 2021</a>, que ainda está em vigor, temos: </p>
+
+<blockquote>
+	<p>Como parte das Empresas Meta, o WhatsApp recebe [...] e compartilha informações [...] com elas.</p>
+	<details>
+	<summary> Clique na seta ao lado para ver o texto original (em inglês).</summary>
+	<p lang="en"> As part of the Meta Companies, WhatsApp receives information from, and shares information (see here) with, the other Meta Companies. We may use the information we receive from them, and they may use the information we share with them, to help operate, provide, improve, understand, customize, support, and market our Services and their offerings, including the Meta Company Products. </p>
+	</details>
+</blockquote>
+
+<p> Enfim, o serviço piora, os abusos aumentam, mas ninguém pode fazer nada porque o preço de saída é alto demais para os usuários. É nesse sentido que <a href="https://en.wikipedia.org/wiki/Cory_Doctorow">Cory Doctorow</a> criou o termo <a href="https://pluralistic.net/2023/01/21/potemkin-ai/#hey-guys"><i>enshittification</i></a>. </p>
+
+<address>
+	João Zambaldi. <a href="./rickroll.html"> <code> webmaster@underclocking.net.br </code> </a> <br>
+	Última atualização: 28 de dezembro de 2026
+</address>
+
+
+</body>
+</html>
+
